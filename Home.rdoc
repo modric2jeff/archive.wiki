@@ -9,3 +9,10 @@ custom poi barchart label
  chart.getCTChart().getPlotArea().getBarChartArray(0).getSerArray(seriesNr).getDLbls().addNewShowCatName().setVal(false);
  chart.getCTChart().getPlotArea().getBarChartArray(0).getSerArray(seriesNr).getDLbls().addNewShowSerName().setVal(false);
  }))
+
+resolve pyspark with pyarrow >0.14
+https://stackoverflow.com/questions/60306633/pyspark-pandas-udfs-java-lang-illegalargumentexception-error
+spark_session = SparkSession.builder \
+            .master("yarn") \
+            .config('spark.yarn.appMasterEnv.ARROW_PRE_0_15_IPC_FORMAT',1)\
+            .config('spark.executorEnv.ARROW_PRE_0_15_IPC_FORMAT',1)
