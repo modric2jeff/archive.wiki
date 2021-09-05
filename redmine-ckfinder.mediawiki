@@ -23,5 +23,6 @@ config.filebrowserBrowseUrl = '/ckfinder/ckfinder.html';
 config.filebrowserImageBrowseUrl = '/ckfinder/ckfinder.html?type=Images';   
 config.filebrowserFlashBrowseUrl = '/ckfinder/ckfinder.html?type=Flash';   
 4、安装ckfinder.js 和config.js同级
+5、替换plugins\redmine_ckeditor\lib\redmine_ckeditor\wiki_formatting\helper.rb
 
 
