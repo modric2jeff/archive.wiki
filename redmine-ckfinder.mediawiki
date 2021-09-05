@@ -1,18 +1,18 @@
 1、搭建spring+ckfinder程序
 
-enabled: true # Change this value to "true" to enable the application`
+enabled: true # Change this value to "true" to enable the application
 
-`licenseName: ~`
-`licenseKey: ~`
-`roleSessionAttribute: 'CKFinder_UserRole'`
-`serveStaticResources: true`
-`checkSizeAfterScaling: true`
-`secureImageUploads: true`
-`csrfProtection: false`
+licenseName: ~
+licenseKey: ~
+roleSessionAttribute: 'CKFinder_UserRole'
+serveStaticResources: true
+checkSizeAfterScaling: true
+secureImageUploads: true
+csrfProtection: false
 
-`extraHeaders:`
-  `'Access-Control-Allow-Origin': '*'`
-  `'Access-Control-Allow-Credentials': 'true'
+extraHeaders:
+  'Access-Control-Allow-Origin': '*'
+  'Access-Control-Allow-Credentials': 'true'
 
 
 2、安装ckeditor4.7的相关插件
