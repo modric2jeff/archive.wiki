@@ -7,3 +7,5 @@ https://realpython.com/testing-third-party-apis-with-mocks/
 https://github.com/nikitanovosibirsk/amqp-mock
 
 https://docs.jboss.org/hibernate/orm/4.3/devguide/en-US/html/ch06.html
+
+https://dev.to/asarnaout/the-anti-corruption-layer-pattern-pcd
