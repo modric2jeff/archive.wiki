@@ -11,6 +11,9 @@ Just to be clear:
 2. Create some repositories, but most importantly have large amounts of changes in each review.
    To do this I create 2k files, then update each file with 500 lines of different text so that we get changes which real life differencing to be merged / indexed across each file.  Further steps / scripts below.
 
+
+
+js filereader:https://stackoverflow.com/questions/31433413/return-the-array-of-bytes-from-filereader
 3. 
    a) Upgrade to the new version by running firstly "java -jar gerrit.war init -d xxx".
    or
