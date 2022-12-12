@@ -1,2 +1,5 @@
 https://gitenterprise.me/2019/03/12/jenkins-ci-and-gerrithub-io-integration-the-easy-way/
 https://devopscube.com/jenkins-architecture-explained/
+
+jenking kill hang job
+https://stackoverflow.com/questions/14456592/how-to-stop-an-unstoppable-zombie-job-on-jenkins-without-restarting-the-server
