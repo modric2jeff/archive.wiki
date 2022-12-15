@@ -7,3 +7,6 @@ https://stackoverflow.com/questions/14456592/how-to-stop-an-unstoppable-zombie-j
 
 等待回收进程：
 https://github.com/jenkinsci/jenkins/pull/3414
+
+
+[JENKINS-46578](https://issues.jenkins.io/browse/JENKINS-46578)
