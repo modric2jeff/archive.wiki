@@ -15,3 +15,6 @@ https://stackoverflow.com/questions/29076439/java-8-copy-directory-recursively
 
 jsdiff + diff2html
 https://stackoverflow.com/questions/54826435/create-unified-diff-text-for-diff2html-in-browser
+
+process exporter :
+https://devconnected.com/monitoring-linux-processes-using-prometheus-and-grafana/
