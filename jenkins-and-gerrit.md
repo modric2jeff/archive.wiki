@@ -12,3 +12,6 @@ https://github.com/jenkinsci/jenkins/pull/3414
 [JENKINS-46578](https://issues.jenkins.io/browse/JENKINS-46578)
 
 https://stackoverflow.com/questions/29076439/java-8-copy-directory-recursively
+
+jsdiff + diff2html
+https://stackoverflow.com/questions/54826435/create-unified-diff-text-for-diff2html-in-browser
