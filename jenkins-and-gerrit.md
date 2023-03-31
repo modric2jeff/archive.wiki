@@ -16,5 +16,12 @@ https://stackoverflow.com/questions/29076439/java-8-copy-directory-recursively
 jsdiff + diff2html
 https://stackoverflow.com/questions/54826435/create-unified-diff-text-for-diff2html-in-browser
 
+
+linux释放文件句柄（FileDescriptor ）：拷贝文件流时候必须手动关闭流，不然移动文件、重命名都是没有用的
+https://access.redhat.com/solutions/2316
+https://stackoverflow.com/questions/29437078/does-file-delete-delete-the-pointer-of-the-file-object
+https://www.baeldung.com/linux/open-file-handle-after-move-delete
+
+
 process exporter :
 https://devconnected.com/monitoring-linux-processes-using-prometheus-and-grafana/
