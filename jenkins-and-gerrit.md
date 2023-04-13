@@ -25,3 +25,9 @@ https://www.baeldung.com/linux/open-file-handle-after-move-delete
 
 process exporter :
 https://devconnected.com/monitoring-linux-processes-using-prometheus-and-grafana/
+
+
+
+coverity+sonarqube:
+https://community.synopsys.com/s/article/How-to-get-defects-of-individual-streams-of-Coverity-to-SonarQube-project
+https://github.com/SonarOpenCommunity/sonar-cxx/wiki/Scan-Source-Code
