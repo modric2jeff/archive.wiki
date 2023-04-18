@@ -33,3 +33,7 @@ https://community.synopsys.com/s/article/How-to-get-defects-of-individual-stream
 https://github.com/SonarOpenCommunity/sonar-cxx/wiki/Scan-Source-Code
 
 https://community.synopsys.com/s/document-item?bundleId=coverity-docs&topicId=commands/topics/cov-format-sarif-for-github.js.html&_LANG=enus
+
+JENKINS+sarif 检查报告
+https://plugins.jenkins.io/analysis-model-api/
+https://github.com/jenkinsci/warnings-ng-plugin/blob/master/doc/Documentation.md
