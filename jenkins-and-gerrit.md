@@ -45,3 +45,7 @@ https://github.com/jenkinsci/warnings-ng-plugin/blob/master/doc/Documentation.md
 
 https://gist.github.com/stanio/59904a4ee5213c52647e11793fb54b3f
 http://www.java2s.com/example/java-utility-method/array-common-prefix/longestcommonpath-string...-paths-9e177.html
+
+
+jgit潜在oom
+https://www.eclipse.org/lists/jgit-dev/msg03825.html
