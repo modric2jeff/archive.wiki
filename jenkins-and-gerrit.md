@@ -49,3 +49,5 @@ http://www.java2s.com/example/java-utility-method/array-common-prefix/longestcom
 
 jgit潜在oom
 https://www.eclipse.org/lists/jgit-dev/msg03825.html
+
+https://docs.oracle.com/en/java/javase/11/gctuning/introduction-garbage-collection-tuning.html#GUID-326EB4CF-8C8C-4267-8355-21AB04F0D304
