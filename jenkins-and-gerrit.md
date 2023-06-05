@@ -54,3 +54,5 @@ https://docs.oracle.com/en/java/javase/11/gctuning/introduction-garbage-collecti
 
 
 https://cycode.com/jenkins-security-best-practices/
+
+https://www.linkedin.com/advice/0/how-do-you-use-encryption-signing-protect
