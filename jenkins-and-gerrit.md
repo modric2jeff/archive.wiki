@@ -59,3 +59,8 @@ https://www.linkedin.com/advice/0/how-do-you-use-encryption-signing-protect
 
 export csv
 https://github.com/mikebald/CSV-Export/
+
+
+Gerrit Download Pattern:
+repo\s+download\s+(?:-b.*\s)?(?:-c\s)?(.+)\s(\d+)/(\d+)
+https://learn.microsoft.com/zh-cn/dotnet/standard/base-types/regular-expression-language-quick-reference
