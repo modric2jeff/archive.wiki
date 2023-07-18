@@ -68,3 +68,6 @@ https://learn.microsoft.com/zh-cn/dotnet/standard/base-types/regular-expression-
 jenkins 2.107 最新只能用 plugin 3.39
 解决版本冲突最近原则（）
 https://wiki.jenkins.io/JENKINS/How-to-fix-RequireUpperBoundDeps.html
+
+glob pattern
+https://www.baeldung.com/java-files-match-wildcard-strings
