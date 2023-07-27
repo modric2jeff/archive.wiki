@@ -75,3 +75,4 @@ https://www.baeldung.com/java-files-match-wildcard-strings
 
 kubevirt
 https://docs.openshift.com/container-platform/4.13/virt/virtual_machines/cloning_vms/virt-cloning-vm-disk-into-new-block-storage-pvc.html
+https://kubevirt.io/2018/new-volume-types.html
