@@ -16,3 +16,8 @@ spark_session = SparkSession.builder \
             .master("yarn") \
             .config('spark.yarn.appMasterEnv.ARROW_PRE_0_15_IPC_FORMAT',1)\
             .config('spark.executorEnv.ARROW_PRE_0_15_IPC_FORMAT',1)
+
+
+cancel-queue
+https://docs.cloudbees.com/docs/cloudbees-ci-kb/latest/client-and-managed-controllers/how-can-i-purge-or-clean-the-build-queue
+https://stackoverflow.com/questions/12305244/cancel-queued-builds-and-aborting-executing-builds-using-groovy-for-jenkins
