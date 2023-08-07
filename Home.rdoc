@@ -25,3 +25,9 @@ https://stackoverflow.com/questions/12305244/cancel-queued-builds-and-aborting-e
 
 kaniko
 https://docs.cloudbees.com/docs/cloudbees-ci-kb/latest/cloudbees-ci-on-modern-cloud-platforms/what-you-need-to-know-when-using-kaniko-from-kubernetes-jenkins-agents
+
+
+jenkins 架构
+https://wiki.jenkins-ci.org/JENKINS/Extend-Jenkins.html
+https://wiki.jenkins-ci.org/JENKINS/One-Shot-Executor.html
+https://docs.cloudbees.com/docs/cloudbees-ci/latest/architecture/ci-cloud
