@@ -32,3 +32,6 @@ https://wiki.jenkins-ci.org/JENKINS/Extend-Jenkins.html
 https://wiki.jenkins-ci.org/JENKINS/One-Shot-Executor.html
 https://docs.cloudbees.com/docs/cloudbees-ci/latest/architecture/ci-cloud
 https://www.cnblogs.com/guguli/p/7827435.html
+
+nginx :
+https://docs.nginx.com/nginx/admin-guide/security-controls/controlling-access-proxied-http/
