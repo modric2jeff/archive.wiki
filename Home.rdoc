@@ -35,3 +35,15 @@ https://www.cnblogs.com/guguli/p/7827435.html
 
 nginx :
 https://docs.nginx.com/nginx/admin-guide/security-controls/controlling-access-proxied-http/
+
+
+Gerrit commentlink phabricator
+https://phabricator.wikimedia.org/T76459
+https://gerrit.wikimedia.org/r/c/operations/puppet/+/302229/16/modules/gerrit/templates/gerrit.config.erb
+[commentlink "its-phabricator"]
+    # Due to limitations of our old gerrit (and hence the old plugins)
+    # that we use, $1 needs to hold the bug number. By the way the
+    # pattern gets used, neither non-capturing groups nor
+    # look-aheads/look-backs work reliably.
+    match =  "\\bT(\\d+)(#\\d+)?\\b(?!\")"
+    link = https://phabricator.wikimedia.org/T$1$2
