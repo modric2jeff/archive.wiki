@@ -58,3 +58,4 @@ https://linuxhint.com/use-btrfs-snapshots/
 SSO RESTFUL
 https://stackoverflow.com/questions/60627870/how-to-get-ticket-by-api-in-apereo-cas
 https://apereo.github.io/cas/6.6.x/protocol/REST-Protocol-Request-TicketGrantingTicket.html
+https://docs.identity.tamu.edu/authentication/cas/flows.html
