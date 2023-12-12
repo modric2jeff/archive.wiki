@@ -64,3 +64,7 @@ https://docs.identity.tamu.edu/authentication/cas/flows.html
 COPY attributes
 https://stackoverflow.com/questions/17641706/how-to-copy-a-directory-with-its-attributes-permissions-from-one-location-to-ano
 https://stackoverflow.com/questions/664432/how-do-i-programmatically-change-file-permissions
+
+
+==dockerfile测试
+https://github.com/angelo-v/testinfra-docker-example
