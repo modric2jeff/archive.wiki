@@ -21,5 +21,3 @@ http://www.caict.ac.cn/kxyj/qwfb/bps/201907/t20190710_202781.htm
 http://www.caict.ac.cn/kxyj/qwfb/bps/202010/t20201016_360023.htm
 
 https://jimmysong.io/blog/open-source-compliance-practices/
-
-https://max.book118.com/html/2022/0523/8122010025004103.shtm
