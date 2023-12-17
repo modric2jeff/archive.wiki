@@ -13,5 +13,6 @@ https://www.synopsys.com/blogs/software-security/top-open-source-licenses.html
 https://en.wikipedia.org/wiki/Open-source_license
 
 开源合规
+http://www.caict.ac.cn/kxyj/qwfb/bps/201907/t20190710_202781.htm
 https://my.oschina.net/u/3727380/blog/5530840
 http://www.caict.ac.cn/kxyj/qwfb/bps/202010/t20201016_360023.htm
