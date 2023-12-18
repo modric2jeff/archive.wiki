@@ -68,3 +68,7 @@ https://stackoverflow.com/questions/664432/how-do-i-programmatically-change-file
 
 ==dockerfile测试
 https://github.com/angelo-v/testinfra-docker-example
+
+
+==delete large table
+https://stackoverflow.com/questions/1318972/deleting-millions-of-rows-in-mysql
