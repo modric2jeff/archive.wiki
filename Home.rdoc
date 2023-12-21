@@ -72,3 +72,7 @@ https://github.com/angelo-v/testinfra-docker-example
 
 ==delete large table
 https://stackoverflow.com/questions/1318972/deleting-millions-of-rows-in-mysql
+
+
+==git-repo2 多进程版本性能问题
+https://issues.gerritcodereview.com/issues/40011985
