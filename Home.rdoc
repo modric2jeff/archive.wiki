@@ -87,6 +87,8 @@ https://stackoverflow.com/questions/203030/best-way-to-list-files-in-java-sorted
 https://www.dragonflydb.io/guides/redis-best-practices
 https://redis.com/glossary/cache-miss/
 
+==mysql
+https://zhuanlan.zhihu.com/p/70961995
 
 ==cassandra
 https://cloudinfrastructureservices.co.uk/top-15-apache-cassandra-best-practices-checklist/
