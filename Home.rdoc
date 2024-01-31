@@ -92,3 +92,6 @@ https://zhuanlan.zhihu.com/p/70961995
 
 ==cassandra
 https://cloudinfrastructureservices.co.uk/top-15-apache-cassandra-best-practices-checklist/
+
+==airbyte
+https://docs.airbyte.com/using-airbyte/core-concepts/
