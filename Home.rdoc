@@ -95,3 +95,4 @@ https://cloudinfrastructureservices.co.uk/top-15-apache-cassandra-best-practices
 
 ==airbyte
 https://docs.airbyte.com/using-airbyte/core-concepts/
+https://docs.airbyte.com/understanding-airbyte/high-level-view
