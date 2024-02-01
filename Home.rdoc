@@ -96,3 +96,7 @@ https://cloudinfrastructureservices.co.uk/top-15-apache-cassandra-best-practices
 ==airbyte
 https://docs.airbyte.com/using-airbyte/core-concepts/
 https://docs.airbyte.com/understanding-airbyte/high-level-view
+
+
+==企业集成模式
+https://camel.apache.org/components/4.0.x/eips/enterprise-integration-patterns.html
