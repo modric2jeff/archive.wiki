@@ -104,3 +104,4 @@ https://camel.apache.org/components/4.0.x/eips/enterprise-integration-patterns.h
 
 ==odoo 使用XML ID（外部id）导入关联模型
 https://juejin.cn/post/7100142496138657823
+https://www.odoo.com/zh_CN/forum/bang-zhu-1/what-is-an-external-id-and-what-is-its-uses-95070
