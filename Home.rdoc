@@ -100,3 +100,7 @@ https://docs.airbyte.com/understanding-airbyte/high-level-view
 
 ==企业集成模式
 https://camel.apache.org/components/4.0.x/eips/enterprise-integration-patterns.html
+
+
+==odoo 使用XML ID（外部id）导入关联模型
+https://juejin.cn/post/7100142496138657823
