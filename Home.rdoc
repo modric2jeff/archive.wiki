@@ -105,3 +105,8 @@ https://camel.apache.org/components/4.0.x/eips/enterprise-integration-patterns.h
 ==odoo 使用XML ID（外部id）导入关联模型
 https://juejin.cn/post/7100142496138657823
 https://www.odoo.com/zh_CN/forum/bang-zhu-1/what-is-an-external-id-and-what-is-its-uses-95070
+
+
+==CSV TO JSON
+https://jberet.gitbooks.io/jberet-user-guide/content/read_and_write_csv_data_with_jackson-dataformat-csv/
+https://stackoverflow.com/questions/19766266/directly-convert-csv-file-to-json-file-using-the-jackson-library
