@@ -113,3 +113,6 @@ https://stackoverflow.com/questions/19766266/directly-convert-csv-file-to-json-f
 
 ==json validator
 https://guillaumeblanchet.medium.com/three-ways-to-validate-json-in-java-4b38d95ba7c
+
+==port forading
+https://jadaptive.com/java-ssh-library/maverick-synergy/port-forwarding-java-ssh-example/
