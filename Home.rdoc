@@ -110,3 +110,6 @@ https://www.odoo.com/zh_CN/forum/bang-zhu-1/what-is-an-external-id-and-what-is-i
 ==CSV TO JSON
 https://jberet.gitbooks.io/jberet-user-guide/content/read_and_write_csv_data_with_jackson-dataformat-csv/
 https://stackoverflow.com/questions/19766266/directly-convert-csv-file-to-json-file-using-the-jackson-library
+
+==json validator
+https://guillaumeblanchet.medium.com/three-ways-to-validate-json-in-java-4b38d95ba7c
