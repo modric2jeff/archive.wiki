@@ -117,3 +117,6 @@ https://guillaumeblanchet.medium.com/three-ways-to-validate-json-in-java-4b38d95
 ==port forading
 https://jadaptive.com/java-ssh-library/maverick-synergy/port-forwarding-java-ssh-example/
 https://www.golinuxcloud.com/setup-ssh-port-forwarding/
+
+==jolt
+https://nifichina.github.io/jolt/JOLTIntroduction.pdf
