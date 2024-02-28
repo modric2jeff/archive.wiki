@@ -121,3 +121,6 @@ https://www.golinuxcloud.com/setup-ssh-port-forwarding/
 ==jolt
 https://nifichina.github.io/jolt/JOLTIntroduction.pdf
 https://docs.digibee.com/documentation/components/tools/transformer-jolt/transformer-getting-to-know-jolt
+
+==workflow
+https://temporal.io/blog/workflow-engine-principles
