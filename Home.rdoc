@@ -124,3 +124,7 @@ https://docs.digibee.com/documentation/components/tools/transformer-jolt/transfo
 
 ==workflow
 https://temporal.io/blog/workflow-engine-principles
+
+==graphql gateway
+https://the-guild.dev/blog/state-of-graphql-gateways-in-2023
+推荐mesh
