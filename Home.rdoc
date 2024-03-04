@@ -129,3 +129,4 @@ https://temporal.io/blog/workflow-engine-principles
 https://the-guild.dev/blog/state-of-graphql-gateways-in-2023
 推荐mesh
 https://news.ycombinator.com/item?id=36384097
+https://netflixtechblog.com/how-netflix-scales-its-api-with-graphql-federation-part-1-ae3557c187e2
