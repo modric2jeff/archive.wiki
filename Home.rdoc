@@ -135,3 +135,4 @@ https://netflixtechblog.com/how-netflix-scales-its-api-with-graphql-federation-p
 https://thenewstack.io/odata-or-graphql-the-best-tech-for-developing-an-api-is-neither-or-both/
 https://jeffhandley.com/2018-09-13/graphql-is-not-odata
 https://www.linkedin.com/pulse/odata-vs-graphql-francesco-suraci/
+https://zhuanlan.zhihu.com/p/109424841
