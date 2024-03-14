@@ -136,3 +136,5 @@ https://thenewstack.io/odata-or-graphql-the-best-tech-for-developing-an-api-is-n
 https://jeffhandley.com/2018-09-13/graphql-is-not-odata
 https://www.linkedin.com/pulse/odata-vs-graphql-francesco-suraci/
 https://zhuanlan.zhihu.com/p/109424841
+
+https://learn.microsoft.com/en-us/azure/data-factory/concepts-data-flow-expression-builder
