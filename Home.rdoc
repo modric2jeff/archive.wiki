@@ -138,3 +138,7 @@ https://www.linkedin.com/pulse/odata-vs-graphql-francesco-suraci/
 https://zhuanlan.zhihu.com/p/109424841
 
 https://learn.microsoft.com/en-us/azure/data-factory/concepts-data-flow-expression-builder
+
+
+==
+https://stackoverflow.com/questions/37329708/can-frontend-maven-plugin-use-node-npm-already-installed
