@@ -143,3 +143,6 @@ https://learn.microsoft.com/en-us/azure/data-factory/concepts-data-flow-expressi
 ==
 https://stackoverflow.com/questions/37329708/can-frontend-maven-plugin-use-node-npm-already-installed
 https://docs.mulesoft.com/studio/6.x/mapping-elements-inside-lists
+
+==
+https://stackoverflow.com/questions/59639632/how-to-listen-to-a-dynamically-created-queue
