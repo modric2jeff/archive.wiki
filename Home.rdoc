@@ -149,3 +149,6 @@ https://stackoverflow.com/questions/59639632/how-to-listen-to-a-dynamically-crea
 
 ==
 https://archive-ci.gerritforge.com/job/
+
+==diff timeout
+https://github.com/GerritCodeReview/gerrit/commit/c0e7ecc89be79919e58e144713579374d05a4ed6
