@@ -152,3 +152,9 @@ https://archive-ci.gerritforge.com/job/
 
 ==diff timeout
 https://github.com/GerritCodeReview/gerrit/commit/c0e7ecc89be79919e58e144713579374d05a4ed6
+
+
+===Gerrit-CI
+https://archive-ci.gerritforge.com/view/Plugins-stable-3.3/job/
+
+gcr.io/analog-bay-123115/jenkins-agent-bazel-docker:debian-buster-69.0.3497.92
