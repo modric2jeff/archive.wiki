@@ -157,4 +157,5 @@ https://github.com/GerritCodeReview/gerrit/commit/c0e7ecc89be79919e58e1447135793
 ===Gerrit-CI
 https://archive-ci.gerritforge.com/view/Plugins-stable-3.3/job/
 https://github.com/GerritCodeReview/gerrit-ci-scripts/tree/master/jenkins-docker
+https://github.com/GerritCodeReview/gerrit-ci-scripts/commit/4d1755ef7d3da8004a717f783a3b12399223fe11
 gcr.io/analog-bay-123115/jenkins-agent-bazel-docker:debian-buster-69.0.3497.92
