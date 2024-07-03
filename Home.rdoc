@@ -159,3 +159,8 @@ https://archive-ci.gerritforge.com/view/Plugins-stable-3.3/job/
 https://github.com/GerritCodeReview/gerrit-ci-scripts/tree/master/jenkins-docker
 https://github.com/GerritCodeReview/gerrit-ci-scripts/commit/4d1755ef7d3da8004a717f783a3b12399223fe11
 gcr.io/analog-bay-123115/jenkins-agent-bazel-docker:debian-buster-69.0.3497.92
+
+
+==docker-compose wait up
+https://github.com/docker-library/mysql/issues/930
+https://stackoverflow.com/questions/42567475/docker-compose-check-if-mysql-connection-is-ready
