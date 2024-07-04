@@ -164,3 +164,8 @@ gcr.io/analog-bay-123115/jenkins-agent-bazel-docker:debian-buster-69.0.3497.92
 ==docker-compose wait up
 https://github.com/docker-library/mysql/issues/930
 https://stackoverflow.com/questions/42567475/docker-compose-check-if-mysql-connection-is-ready
+
+==docker wsl port forwarding
+
+https://serverfault.com/questions/1005648/docker-changes-iptables-forward-policy-to-drop
+https://stackoverflow.com/questions/63740000/accessing-docker-container-ip-when-using-wsl-ubuntu-20-04-lts
