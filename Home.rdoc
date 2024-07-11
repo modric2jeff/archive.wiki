@@ -170,6 +170,9 @@ https://stackoverflow.com/questions/42567475/docker-compose-check-if-mysql-conne
 https://serverfault.com/questions/1005648/docker-changes-iptables-forward-policy-to-drop
 https://stackoverflow.com/questions/63740000/accessing-docker-container-ip-when-using-wsl-ubuntu-20-04-lts
 
+https://github.com/jgregmac/hyperv-fix-for-devs
+https://github.com/microsoft/WSL/issues/4210
+https://learn.microsoft.com/en-us/answers/questions/1123820/set-wsl2-subnet
 
 == sdk
 https://blogs.halodoc.io/sdks-in-action-real-world-examples-of-java-sdk-success-stories/
