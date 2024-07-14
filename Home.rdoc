@@ -184,3 +184,7 @@ https://github.com/aws/aws-iot-device-sdk-java-v2/tree/main
 
 ==postman rpc
 https://blog.alexanderwolf.tech/how-to-test-a-json-rpc-api-with-postman/
+
+
+==speed spring boot
+https://stackoverflow.com/questions/27230702/speed-up-spring-boot-startup-time
