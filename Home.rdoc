@@ -188,3 +188,7 @@ https://blog.alexanderwolf.tech/how-to-test-a-json-rpc-api-with-postman/
 
 ==speed spring boot
 https://stackoverflow.com/questions/27230702/speed-up-spring-boot-startup-time
+
+
+==edgex
+https://nexus.edgexfoundry.org/content/sites/docs/staging/california/docs/_build/html/Ch-GettingStartedSDK.html
