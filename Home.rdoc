@@ -195,3 +195,4 @@ https://nexus.edgexfoundry.org/content/sites/docs/staging/california/docs/_build
 https://blog.csdn.net/xlchen123456/article/details/125066934
 https://blog.csdn.net/keyoushide/article/details/98306622
 https://wiki.edgexfoundry.org/display/FA/EdgeX+Tech+Talks
+https://www.yiqisoft.cn/blog/edgex-8/edgex-core-service-core-metadata-72
