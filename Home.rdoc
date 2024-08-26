@@ -201,3 +201,4 @@ https://www.yiqisoft.cn/blog/edgex-8/edgex-core-service-core-metadata-72
 ==test
 https://salithachathuranga94.medium.com/unit-and-integration-testing-in-spring-boot-micro-service-901fc53b0dff
 https://docs.spring.io/spring-boot/maven-plugin/integration-tests.html#integration-tests.examples.skip
+https://github.com/eugenp/tutorials/tree/master/spring-boot-modules/spring-boot-testing
