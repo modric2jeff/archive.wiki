@@ -31,3 +31,5 @@
     }
 }
 `
+
+https://github.com/DiSSCo/dissco-core-annotation-processing-service/blob/main/src/main/java/eu/dissco/annotationprocessingservice/component/JsonPathComponent.java
