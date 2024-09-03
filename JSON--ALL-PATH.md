@@ -1,5 +1,4 @@
-`
-public class Utils {
+`public class Utils {
     public static void main(String[] args) {
         String jsonString = "{\"person\": {\"name\": \"John\", \"age\": 30, \"address\": [{\"street\": \"Main St\", \"city\": \"Anytown\"}]}}";
         Configuration configuration = Configuration.builder().options(Option.AS_PATH_LIST).build();
