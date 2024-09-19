@@ -209,3 +209,6 @@ https://github.com/google/guava/wiki/GraphsExplained
 
 ==JACKSON
 https://stackoverflow.com/questions/26526030/how-do-you-tree-walk-json-via-jackson-2-jsonnode
+
+==guava precheck
+https://stackoverflow.com/questions/20707056/custom-exception-with-guava-preconditions
