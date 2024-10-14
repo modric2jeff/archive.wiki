@@ -212,3 +212,7 @@ https://stackoverflow.com/questions/26526030/how-do-you-tree-walk-json-via-jacks
 
 ==guava precheck
 https://stackoverflow.com/questions/20707056/custom-exception-with-guava-preconditions
+
+
+===nginx route by query paramter
+https://stackoverflow.com/questions/69528012/nginx-different-backend-proxy-based-on-query-parameter
