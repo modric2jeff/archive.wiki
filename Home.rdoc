@@ -216,3 +216,7 @@ https://stackoverflow.com/questions/20707056/custom-exception-with-guava-precond
 
 ===nginx route by query paramter
 https://stackoverflow.com/questions/69528012/nginx-different-backend-proxy-based-on-query-parameter
+
+==spring cloud gateway url 重写
+https://www.springcloud.io/post/2022-03/spring-cloud-gateway-url-rewriting/#gsc.tab=0
+https://github.com/spring-cloud/spring-cloud-gateway/issues/276
