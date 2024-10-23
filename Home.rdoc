@@ -233,3 +233,4 @@ https://devopscube.com/prometheus-jmx-exporter-on-kubernetes/
 ==LOG4J JSON
 https://logging.apache.org/log4j/2.x/manual/customconfig.html
 https://stackoverflow.com/questions/68303617/programmatic-custom-json-layout-log4j2
+https://stackoverflow.com/questions/12524437/output-json-from-bash-script
