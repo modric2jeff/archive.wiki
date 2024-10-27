@@ -239,3 +239,4 @@ https://stackoverflow.com/questions/12524437/output-json-from-bash-script
 
 ==bash
 https://stackoverflow.com/questions/5312266/how-to-trap-exit-code-in-bash-script
+https://stackoverflow.com/questions/28889166/do-batch-files-support-exit-traps
