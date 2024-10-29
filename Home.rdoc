@@ -244,3 +244,6 @@ https://stackoverflow.com/questions/28889166/do-batch-files-support-exit-traps
 ==sping boot
 https://stackoverflow.com/questions/39241851/developing-spring-boot-application-with-lower-footprint
 https://www.baeldung.com/executable-jar-with-maven
+
+
+https://stacktraceguru.com/springboot/run-method-on-startup
