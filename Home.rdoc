@@ -251,3 +251,5 @@ https://juejin.cn/post/7190244701377658936
 https://www.jianshu.com/p/fdeb5e249379
 
 https://github.com/dsyer/spring-boot-startup-bench?tab=readme-ov-file
+
+https://stackoverflow.com/questions/45706159/how-to-catch-non-mvc-and-non-rest-exceptions-in-spring-boot
