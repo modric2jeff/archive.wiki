@@ -247,3 +247,5 @@ https://www.baeldung.com/executable-jar-with-maven
 
 
 https://stacktraceguru.com/springboot/run-method-on-startup
+https://juejin.cn/post/7190244701377658936
+https://www.jianshu.com/p/fdeb5e249379
