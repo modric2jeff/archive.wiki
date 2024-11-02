@@ -255,3 +255,9 @@ https://github.com/dsyer/spring-boot-startup-bench?tab=readme-ov-file
 https://stackoverflow.com/questions/45706159/how-to-catch-non-mvc-and-non-rest-exceptions-in-spring-boot
 
 https://dzone.com/articles/implementing-a-custom-maven-archetype-to-generate
+
+
+==捕获异常
+https://stackoverflow.com/questions/16931244/checking-if-output-of-a-command-contains-a-certain-string-in-a-shell-script
+
+https://superuser.com/questions/363444/how-do-i-get-the-output-and-exit-value-of-a-subshell-when-using-bash-e
