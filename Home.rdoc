@@ -261,3 +261,6 @@ https://dzone.com/articles/implementing-a-custom-maven-archetype-to-generate
 https://stackoverflow.com/questions/16931244/checking-if-output-of-a-command-contains-a-certain-string-in-a-shell-script
 
 https://superuser.com/questions/363444/how-do-i-get-the-output-and-exit-value-of-a-subshell-when-using-bash-e
+
+==apt list
+https://unix.stackexchange.com/questions/643914/how-do-i-get-information-for-all-the-versions-of-a-particular-package-in-ubuntu
