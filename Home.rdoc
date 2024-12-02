@@ -264,3 +264,6 @@ https://superuser.com/questions/363444/how-do-i-get-the-output-and-exit-value-of
 
 ==apt list
 https://unix.stackexchange.com/questions/643914/how-do-i-get-information-for-all-the-versions-of-a-particular-package-in-ubuntu
+
+==
+https://dev.to/sohailshah/create-persistence-unit-without-the-persistencexml-file-3lh8
