@@ -267,3 +267,7 @@ https://unix.stackexchange.com/questions/643914/how-do-i-get-information-for-all
 
 ==
 https://dev.to/sohailshah/create-persistence-unit-without-the-persistencexml-file-3lh8
+
+
+==
+https://www.acorn.io/resources/tutorials/gptreview-integrate-your-own-ai-based-code-reviewer-with-jenkins-part-3/
