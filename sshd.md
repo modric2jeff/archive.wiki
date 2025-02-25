@@ -78,3 +78,73 @@ public class SFTPFileDownloader {
     }
 }
 `
+
+
+
+
+
+
+import com.jcraft.jsch.*;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+
+public class SSHLogFetcherWithOffsetLimit {
+
+    public static void main(String[] args) {
+        String host = "remote-server-ip";  // 远程服务器 IP 地址
+        String user = "username";          // SSH 用户名
+        String password = "password";      // SSH 密码
+        String logFilePath = "/path/to/logfile.log"; // 日志文件路径
+        int offset = 1000;  // 偏移量（跳过的行数）
+        int limit = 200;    // 最大返回行数（最多返回多少行日志）
+
+        Session session = null;
+        ChannelExec channel = null;
+
+        try {
+            // 创建 JSch 对象
+            JSch jsch = new JSch();
+
+            // 创建 session
+            session = jsch.getSession(user, host, 22);
+            session.setPassword(password);
+
+            // 禁用主机密钥检查
+            session.setConfig("StrictHostKeyChecking", "no");
+
+            // 连接到远程主机
+            session.connect();
+
+            // 创建执行命令的通道
+            channel = (ChannelExec) session.openChannel("exec");
+
+            // 构建命令：跳过前 offset 行，并获取后 limit 行
+            String command = "sed -n '" + (offset + 1) + "," + (offset + limit) + "p' " + logFilePath;
+            channel.setCommand(command);
+
+            // 获取命令的输出
+            BufferedReader reader = new BufferedReader(new InputStreamReader(channel.getInputStream()));
+
+            // 连接通道
+            channel.connect();
+
+            // 输出日志内容
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            // 关闭通道和会话
+            if (channel != null) {
+                channel.disconnect();
+            }
+            if (session != null) {
+                session.disconnect();
+            }
+        }
+    }
+}
