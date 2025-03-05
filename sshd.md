@@ -148,3 +148,7 @@ public class SSHLogFetcherWithOffsetLimit {
         }
     }
 }
+
+
+==session pool
+https://github.com/dstreev/hadoop-cli/commit/f418a41ea0520b37b7a2ad3cf85a763285730dcb#diff-9c5fb3d1b7e3b0f54bc5c4182965c4fe1f9023d449017cece3005d3f90e8e4d8
