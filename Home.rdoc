@@ -278,3 +278,7 @@ https://github.com/jenkinsci/JenkinsPipelineUnit?tab=readme-ov-file
 https://github.com/jenkinsci/pipeline-plugin/blob/master/TUTORIAL.md#serializing-local-variables
 
 https://www.jenkins.io/blog/2017/02/01/pipeline-scalability-best-practice/
+
+
+==规则引擎
+https://stackoverflow.com/questions/12001337/using-a-workflow-engine-state-machine-engine-or-rolling-my-own
