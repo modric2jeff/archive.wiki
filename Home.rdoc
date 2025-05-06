@@ -282,3 +282,6 @@ https://www.jenkins.io/blog/2017/02/01/pipeline-scalability-best-practice/
 
 ==规则引擎
 https://stackoverflow.com/questions/12001337/using-a-workflow-engine-state-machine-engine-or-rolling-my-own
+
+==state charts
+https://en.wikipedia.org/wiki/UML_state_machine
