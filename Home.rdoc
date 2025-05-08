@@ -285,3 +285,6 @@ https://stackoverflow.com/questions/12001337/using-a-workflow-engine-state-machi
 
 ==state charts
 https://en.wikipedia.org/wiki/UML_state_machine
+
+==SonarQube
+https://community.sonarsource.com/t/custom-plugin-development-adding-a-button-in-issue-page/121073?utm_source=chatgpt.com
