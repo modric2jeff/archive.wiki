@@ -1,4 +1,4 @@
-`
+```bash
 #!/usr/bin/env bash
 
 # ---- 可根据实际情况修改这几个变量 ----
@@ -47,5 +47,4 @@ for day in $(seq -w ${START_DAY} ${END_DAY}); do
         || echo "[WARN] 无法加载分区 ${partition_spec}"
       done
 done
-
-`
+```
