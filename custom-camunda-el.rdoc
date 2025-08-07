@@ -1,0 +1,164 @@
+要在 Camunda 7 的内置表达式引擎（基于 JUEL/Unified EL）中拦截对某类对象属性的访问，从而发起网络请求来动态填充属性值，主要有以下几种可行方案：
+
+---
+
+### 1. 自定义 ELResolver
+
+* **原理**
+  JUEL 在解析 `${foo.bar}` 时，会调用注册在 `ELContext` 中的一系列 `ELResolver`，按顺序询问“我能否解析这个属性？”。我们只要写一个 `ELResolver`，放到链的最前面，就能捕获对特定类型的访问，执行 HTTP 请求，然后返回结果。
+
+* **实现要点**
+
+  1. 实现 `javax.el.ELResolver`（或继承 `CompositeELResolver`）
+  2. 在 `getValue(ELContext context, Object base, Object property)` 中：
+
+     * 判断 `base instanceof YourType` 且 `property.equals("yourProp")`
+     * 发起网络请求，拿到返回值
+     * 调用 `context.setPropertyResolved(base, property)` 并返回值
+  3. 在引擎配置里注册：
+
+     ```java
+     ProcessEngineConfigurationImpl config = ...
+     config.getExpressionManager()
+           .getElResolvers()
+           .add(0, new YourRemotePropertyElResolver());
+     ```
+
+     将它插到最前面，确保优先拦截。
+
+* **优点**
+
+  * 与 Camunda 原生表达式完全兼容
+  * 控制精细，可对单个属性或类型专门处理
+
+---
+
+### 2. 使用 Spring EL + 自定义 PropertyAccessor
+
+如果你的项目用的是 Spring Boot Starter for Camunda，可以换成 Spring EL，利用 Spring 的扩展点：
+
+1. **切换到 `SpringExpressionManager`**
+   在你的 `@Configuration` 中：
+
+   ```java
+   @Bean
+   public ProcessEngineConfigurationImpl processEngineConfiguration(
+       DataSource ds, PlatformTransactionManager tm) {
+     SpringProcessEngineConfiguration cfg = new SpringProcessEngineConfiguration();
+     // ... 注入 ds, tm 等
+     cfg.setExpressionManager(new SpringExpressionManager(applicationContext));
+     return cfg;
+   }
+   ```
+
+2. **实现 `org.springframework.expression.PropertyAccessor`**
+
+   ```java
+   public class RemotePropertyAccessor implements PropertyAccessor {
+     @Override
+     public boolean canRead(EvaluationContext ctx, Object target, String name) { ... }
+     @Override
+     public TypedValue read(EvaluationContext ctx, Object target, String name) {
+       // 发 HTTP 请求，返回 TypedValue.of(remoteValue)
+     }
+     // write 方法可以空实现
+   }
+   ```
+
+3. **注册到 `EvaluationContext`**
+
+   ```java
+   SpringExpressionManager em = new SpringExpressionManager(applicationContext);
+   em.getBeanExpressionContext().addPropertyAccessor(new RemotePropertyAccessor());
+   cfg.setExpressionManager(em);
+   ```
+
+---
+
+### 3. 运行时代理 + 原始 ELResolver
+
+另一种思路是不改表达式引擎，而是对业务对象本身做“懒加载”代理：
+
+1. **为目标对象创建动态代理**（JDK Proxy 或 CGLIB）
+2. 在属性 getter 方法里，首次访问时触发 HTTP 请求并缓存值
+3. 将这个代理对象塞给流程上下文变量
+4. Camunda 在解析 `${proxyObj.someProp}` 时，依旧走原生的属性访问，底层会触发网络请求
+
+* **优点**
+
+  * 无需动 JUEL 配置
+  * 逻辑直接写在代理里，易于单元测试
+* **缺点**
+
+  * 流程变量要全程使用代理类型
+  * 如果要支持多种类型，需要多个代理类或通用的拦截器
+
+---
+
+### 4. 换用 MVEL 表达式引擎
+
+Camunda 也支持把默认的 JUEL 换成 [MVEL](https://github.com/mvel/mvel)：
+
+1. 引入 MVEL 依赖
+2. 在 `ProcessEngineConfiguration` 中：
+
+   ```java
+   config.setExpressionManager(new MvelExpressionManager(classLoader));
+   ```
+3. MVEL 也有自己的一套 `PropertyHandler`，写一个实现：
+
+   ```java
+   public class RemotePropertyHandler implements PropertyHandler {
+     public Object getProperty(String name, Object ctx, VariableResolverFactory vrf) {
+       if (ctx instanceof YourType && "someProp".equals(name)) {
+         // HTTP 请求
+       }
+       return PropertyHandler.super.getProperty(name, ctx, vrf);
+     }
+   }
+   ```
+4. 注册到 MVEL：
+
+   ```java
+   MVEL.COMPILER_OPT_ALLOW_AUTO_TYPE = false;
+   MVEL.registerPropertyHandler(YourType.class, new RemotePropertyHandler());
+   ```
+
+---
+
+### 5. 脚本任务 / 自定义函数
+
+如果只在少数表达式里用到，也可以绕开 EL，直接写脚本：
+
+```xml
+<serviceTask id="fetch" scriptFormat="groovy">
+  <script>
+    import org.apache.http.client.fluent.Request
+    def resp = Request.Get("http://...").execute().returnContent().asString()
+    execution.setVariable("data", resp)
+  </script>
+</serviceTask>
+```
+
+或者在 JUEL 中注册自定义函数：
+
+```java
+config.getExpressionManager()
+      .addFunction("remote", RemoteFunctions.class.getMethod("fetch", String.class));
+```
+
+流程中写 `${remote.fetch('someProp')}`。
+
+---
+
+## 小结
+
+| 方案                           | 优点                           | 缺点                |
+| ---------------------------- | ---------------------------- | ----------------- |
+| 自定义 ELResolver               | 与原生 EL 完美集成，可精确拦截            | 需深入 JUEL API      |
+| Spring EL + PropertyAccessor | Spring 项目无缝衔接，扩展点丰富          | 配置略繁，需引入 SpringEL |
+| 运行时代理 + 原生 ELResolver        | 不改引擎，业务中封装；测试方便              | 需对所有对象变量使用代理      |
+| 换用 MVEL 引擎                   | MVEL 扩展性好，支持 PropertyHandler | 需额外依赖，团队需学习 MVEL  |
+| 脚本任务 / 自定义函数                 | 快速实现、零侵入 ELResolver 逻辑       | 可读性差，难以维护，多处复用不便  |
+
+根据你的团队技术栈、项目对性能和可维护性的要求，任选其一即可。若全局化、透明化拦截最合适，则「**自定义 ELResolver**」是首选；若已深度依赖 Spring，则「**Spring EL + PropertyAccessor**」更稳。
