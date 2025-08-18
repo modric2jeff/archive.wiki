@@ -425,3 +425,170 @@ com.example.feel.LazyEntityValueMapper
 [3]: https://jar-download.com/artifacts/org.camunda.feel/feel-engine/1.13.1/source-code?utm_source=chatgpt.com "Download feel-engine JAR 1.13.1 With all dependencies!"
 [4]: https://docs.camunda.org/manual/latest/user-guide/dmn-engine/feel/spin-integration/?utm_source=chatgpt.com "FEEL Engine Spin Integration | docs.camunda.org"
 [5]: https://camunda.github.io/feel-scala/docs/1.15/reference/developer-guide/bootstrapping/?utm_source=chatgpt.com "Bootstrapping | FEEL-Scala - GitHub Pages"
+
+
+
+好 — 下面给你一套**可直接实操**的办法与示例，覆盖在 Camunda + Groovy 脚本中扩展自定义函数、实现自定义对象属性访问逻辑，以及性能/安全/可维护性的注意点。按从简单到进阶排序：优先用绑定 helper / wrapper；需要全局行为再考虑 metaClass 或自定义 Script 基类；并给出预编译与缓存的建议。
+
+# 1) 最简单且推荐：把“工具/服务对象”注入到脚本的绑定（Binding）里
+
+**思路**：把一个 Java/Spring helper（封装 DB/网络/缓存/复杂逻辑）放到脚本上下文里，脚本只做声明式调用。优点：可测试、易维护、安全性高。
+
+示例（先在流程前/一个 Java Delegate 中注入）：
+
+```java
+// JavaDelegate 在流程中执行一次，或在启动时把 bean 放入流程变量
+public class InjectUtilsDelegate implements JavaDelegate {
+  private final MyScriptUtils utils; // Spring 注入
+
+  public InjectUtilsDelegate(MyScriptUtils utils){ this.utils = utils; }
+
+  @Override
+  public void execute(DelegateExecution execution) {
+    execution.setVariable("utils", utils); // 将 helper 放到脚本变量中
+  }
+}
+```
+
+Groovy 脚本（在 Script Task / InputMapping / Gateway 条件里）：
+
+```groovy
+// scriptFormat="groovy"
+def user = utils.fetchUserById(userId)   // utils 来自绑定
+if (user.active && utils.checkRisk(user)) {
+  // ...
+}
+```
+
+> 说明：Camunda 在执行脚本时会把流程变量（如 `utils`）放入脚本 binding，脚本可以直接调用。
+
+# 2) 用“Wrapper / Proxy”实现按需的自定义属性访问（最灵活）
+
+**思路**：为目标对象包一层 wrapper，覆盖 `getProperty` / `propertyMissing`，在访问属性时触发 DB/HTTP 调用或自定义逻辑；wrapper 本身当作脚本变量注入。
+
+示例（Groovy 风格 wrapper）：
+
+```groovy
+import groovy.lang.GroovyObjectSupport
+
+class RemotePropertyWrapper extends GroovyObjectSupport {
+  private final Object target
+  RemotePropertyWrapper(Object target){ this.target = target }
+
+  @Override
+  Object getProperty(String name) {
+    // 先在 target 上取
+    try {
+      return target."$name"
+    } catch (MissingPropertyException e) {
+      // 未命中 -> 自定义加载逻辑（比如从 DB/HTTP 获取）
+      return RemoteLoader.fetchProperty(target, name)
+    }
+  }
+}
+```
+
+在 Java Delegate 中注入：
+
+```java
+execution.setVariable("wrappedOrder", new RemotePropertyWrapper(order));
+```
+
+脚本中使用：
+
+```groovy
+def customerName = wrappedOrder.customerName   // 若 target 无该属性，会触发 RemoteLoader.fetchProperty
+```
+
+# 3) 用 Groovy 的 `propertyMissing` / `methodMissing` 在对象上动态解析属性/方法
+
+如果你能控制对象类（或给对象 mixin），可以直接在类中实现 `propertyMissing(String name)`，Groovy 在找不到属性时会回调它，从而实现懒加载/远程访问。
+
+示例（在类里实现）：
+
+```groovy
+class Domain {
+  def propertyMissing(String name) {
+    // 自定义取值逻辑
+    return RemoteLoader.fetch(name, this.id)
+  }
+}
+```
+
+> 注意：这需要在创建 Domain 对象时使用这个类；并且 method/property missing 的开销要考虑。
+
+# 4) 全局扩展：`ExpandoMetaClass` / 修改 `metaClass`（慎用）
+
+你可以在应用启动时修改某个类的 metaClass，为类增加方法或覆盖属性访问。这能让所有脚本自动获得这些扩展，但它是**全局性的**，要非常小心线程安全与副作用。
+
+示例（启动时执行一次）：
+
+```java
+// 在 Spring @PostConstruct 中执行
+MyDomainClass.metaClass.getCustomerName = { ->
+  // delegate 是实例
+  RemoteLoader.fetch("customerName", delegate.id)
+}
+```
+
+脚本中直接使用：
+
+```groovy
+def name = myDomainInstance.customerName
+```
+
+> 风险：改动会影响 JVM 中所有同类实例；升级/调试时容易出问题。
+
+# 5) 自定义 Script 基类（给脚本提供隐式函数）
+
+通过 Groovy `CompilerConfiguration#setScriptBaseClass` 或用 GroovyShell/Compiler 在你自行 eval 脚本时设置“基类”，可以让脚本直接调用你定义的工具方法（无需显式 `utils.` 前缀）。在 Camunda 默认的 JSR-223 执行流里不容易插入，但如果你自己在 Java Delegate 中执行 Groovy（而不是让 Camunda 自动执行），这是很强的方式。
+
+示例（Java 中用 GroovyShell）：
+
+```java
+CompilerConfiguration cc = new CompilerConfiguration();
+cc.setScriptBaseClass("com.example.BaseScript"); // BaseScript 提供 fetchProp(...)
+GroovyShell shell = new GroovyShell(binding, cc);
+Object result = shell.evaluate(scriptText);
+```
+
+BaseScript:
+
+```groovy
+abstract class BaseScript extends Script {
+  def fetchProp(obj, name) { RemoteLoader.fetch(name, obj.id) }
+}
+```
+
+脚本可以直接：
+
+```groovy
+def v = fetchProp(order, "customerName")
+```
+
+# 6) 提升性能：预编译 & 缓存脚本 / 复用 ScriptEngine
+
+Groovy 脚本在频繁评估时会有编译/创建引擎成本。推荐做法：
+
+* 使用 `Compilable` 接口预编译脚本并缓存 `CompiledScript`（如果使用 JSR-223）；
+* 或者在 Java Delegate 中使用 GroovyShell + CompilerConfiguration 预编译并重用（要注意线程安全：GroovyShell 不是线程安全，编译后可缓存 Class 并用不同 Binding 执行）。
+* 避免在每次条件判断里创建新脚本引擎。
+
+# 7) 安全性与健壮性（重要）
+
+* **脚本有完整 JVM 访问能力** —— 不可信任的脚本可能造成数据泄露或被滥用。
+* 如果需要外部可编辑脚本（业务可改），请增加限制：超时、并发限制、白名单 API、输入校验。
+* 考虑在脚本中使用只读/受限的 helper API（不要把整个 Spring 上下文或敏感 bean 注入到脚本）。
+* 捕获异常并在脚本外侧（Java Delegate）做降级处理与超时保护。
+
+# 8) 在 Camunda 中的实操建议（总结）
+
+1. 优先方案：把复杂逻辑写成 Java/Spring 服务（可单元测试），在流程里把服务以 `utils`/`svc` 变量注入脚本绑定；脚本只做简单调用。
+2. 需要按属性懒加载的，使用 Wrapper（覆盖 `getProperty` / `propertyMissing`）并注入该 wrapper。
+3. 需要给所有脚本提供隐式函数的，考虑自定义 Script 基类或在应用启动时用 `metaClass` 注入全局方法（理解风险后再用）。
+4. 性能关键路径：预编译脚本并缓存，避免每次创建脚本引擎。
+5. 安全关键路径：只把受限 helper 注入、避免暴露整个应用上下文，考虑超时/调用限制。
+
+---
+
+如果你愿意，我可以立刻给出 **与你当前项目匹配的具体实现示例**（例如：Spring Boot + Camunda7，演示如何在启动时把 `MyUtils` 注入到所有脚本的 binding，或展示一个 `RemotePropertyWrapper` 的完整 Java/Groovy + 流程示例），我会把完整可运行的代码贴出来。想看哪一个例子？
