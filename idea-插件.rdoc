@@ -1,0 +1,124 @@
+开发 IntelliJ IDEA 插件来实现特定方法的参数补全是一个非常实用的功能。针对 IntelliJ IDEA Community 2024.3 版本，核心思路是利用 CompletionContributor 和 PSI (Program Structure Interface) 模式匹配。
+以下是实现该功能的关键步骤和代码结构：
+1. 项目配置 (build.gradle.kts)
+确保你的插件项目使用的是较新的 IntelliJ Platform Gradle Plugin (v2)。
+
+Kotlin
+
+
+plugins {
+    id("java")
+    id("org.jetbrains.intellij.platform") version "2.x.x" // 使用最新版本
+}
+
+repositories {
+    mavenCentral()
+    intellijPlatform { defaultRepositories() }
+}
+
+dependencies {
+    intellijPlatform {
+        intellijIdeaCommunity("2024.3")
+        instrumentationTools()
+        java() // 必须显式声明 Java 插件支持
+    }
+}
+
+
+2. 注册补全贡献器 (plugin.xml)
+在 plugin.xml 中声明你的 CompletionContributor。
+
+XML
+
+
+<extensions defaultExtensionNs="com.intellij">
+    <completion.contributor 
+        language="JAVA" 
+        implementationClass="com.yourpackage.MethodParamCompletionContributor"/>
+</extensions>
+
+
+3. 核心实现：MethodParamCompletionContributor
+你需要创建一个类继承 CompletionContributor，并在构造函数中通过 extend 方法定义补全触发的条件。
+关键代码逻辑：
+Pattern 匹配：定位到目标方法的字符串参数位置。
+JSON 读取：从本地加载配置数据。
+Result 填充：将 JSON 中的值转化为 LookupElementBuilder。
+
+Java
+
+
+import com.intellij.codeInsight.completion.*;
+import com.intellij.codeInsight.lookup.LookupElementBuilder;
+import com.intellij.patterns.PlatformPatterns;
+import com.intellij.psi.*;
+import com.intellij.util.ProcessingContext;
+import org.jetbrains.annotations.NotNull;
+
+public class MethodParamCompletionContributor extends CompletionContributor {
+
+    public MethodParamCompletionContributor() {
+        // 匹配：在 Java 文件的字符串字面量中触发
+        extend(CompletionType.BASIC,
+                PlatformPatterns.psiElement(JavaTokenType.STRING_LITERAL).withParent(PsiLiteralExpression.class),
+                new CompletionProvider<CompletionParameters>() {
+                    @Override
+                    protected void addCompletions(@NotNull CompletionParameters parameters,
+                                                  @NotNull ProcessingContext context,
+                                                  @NotNull CompletionResultSet result) {
+                        
+                        PsiElement position = parameters.getPosition();
+                        // 获取当前的表达式 (String Literal)
+                        PsiElement parent = position.getParent();
+                        if (!(parent instanceof PsiLiteralExpression)) return;
+
+                        // 向上查找，确认是否在方法调用中
+                        PsiMethodCallExpression methodCall = getMethodCall(parent);
+                        if (methodCall == null) return;
+
+                        // 校验方法名是否为 methodxxx
+                        String methodName = methodCall.getMethodExpression().getReferenceName();
+                        if ("methodxxx".equals(methodName)) {
+                            // 1. 读取本地 JSON (建议增加缓存机制，不要每次补全才读 IO)
+                            List<String> suggestions = loadSuggestionsFromJson();
+                            
+                            // 2. 添加补全建议
+                            for (String suggestion : suggestions) {
+                                result.addElement(LookupElementBuilder.create(suggestion)
+                                        .withCaseSensitivity(false)
+                                        .withTypeText("Local Config"));
+                            }
+                            // 停止后续默认补全（可选）
+                            result.stopHere();
+                        }
+                    }
+                }
+        );
+    }
+
+    private PsiMethodCallExpression getMethodCall(PsiElement element) {
+        // 查找 parent 链，看是否位于 PsiExpressionList (参数列表) 之下
+        PsiElement current = element.getParent();
+        while (current != null && !(current instanceof PsiFile)) {
+            if (current instanceof PsiExpressionList && current.getParent() instanceof PsiMethodCallExpression) {
+                return (PsiMethodCallExpression) current.getParent();
+            }
+            current = current.getParent();
+        }
+        return null;
+    }
+
+    private List<String> loadSuggestionsFromJson() {
+        // 实现你的 JSON 解析逻辑，例如使用 Jackson 或 Gson
+        // 文件位置可以是：Project 根目录、特定的本地路径或插件 Resources
+        return List.of("value1", "value2", "value3");
+    }
+}
+
+
+4. 优化建议
+性能优化：loadSuggestionsFromJson() 应该具备缓存机制。可以使用 CachedValuesManager 或者简单的单例模式，避免用户在打字时频繁发生磁盘 IO。
+上下文感知：如果你的 methodxxx 存在于特定的类中，可以通过 methodCall.resolveMethod() 获取 PsiMethod 对象，进一步校验所属的类名（Fully Qualified Name），防止误触其他同名方法。
+JSON 路径：
+如果 JSON 随插件发布，存放在 src/main/resources 下。
+如果 JSON 随项目变动，可以使用 parameters.getEditor().getProject().getBasePath() 获取当前工程路径来定位文件。
