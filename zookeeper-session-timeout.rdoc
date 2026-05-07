@@ -1,0 +1,551 @@
+这基本已经可以比较明确定位了。
+
+你的问题核心不是“内存泄漏”，而是：
+
+# CMS + Promotion Failed + 大堆（32G）导致的 STW Full GC
+
+并且：
+
+```text
+Old Gen:
+22G -> 3.3G
+```
+
+说明：
+
+* Full GC 实际回收效果很好
+* 没有明显老年代泄漏
+* 绝大部分对象是“短暂存活后晋升”
+* 问题核心是：
+
+# 老年代分配/碎片/晋升失败
+
+而不是：
+
+# 对象无法释放
+
+---
+
+# 一、你现在遇到的实际过程
+
+你现在的 JVM 大概率经历了：
+
+```text
+Young GC
+  ↓
+对象需要晋升到Old
+  ↓
+Old没有连续空间
+  ↓
+promotion failed
+  ↓
+CMS无法处理
+  ↓
+退化为 Serial Old Full GC
+  ↓
+STW 16秒
+```
+
+这是：
+
+# CMS 的经典死亡路径
+
+---
+
+# 二、为什么 22G -> 3.3G 还能 promotion failed
+
+这是 CMS 最经典的误区。
+
+很多人以为：
+
+```text
+Old还有空间
+≠
+一定能晋升
+```
+
+CMS 最大问题：
+
+# 不压缩（mark-sweep）
+
+导致：
+
+# 内存碎片化
+
+例如：
+
+```text
+空闲:
+2G + 3G + 1G + 4G
+```
+
+虽然总共：
+
+```text
+10G free
+```
+
+但如果：
+
+```text
+需要连续6G晋升
+```
+
+仍然失败。
+
+于是：
+
+# promotion failed
+
+---
+
+# 三、你现在不是“内存不足”
+
+而是：
+
+# 老年代连续空间不足
+
+这是两个完全不同的问题。
+
+---
+
+# 四、为什么会出现大量晋升
+
+根据：
+
+```text
+22G -> 3.3G
+```
+
+说明：
+
+# 瞬时对象洪峰非常严重
+
+典型来源：
+
+| 场景                        | 非常常见 |
+| ------------------------- | ---- |
+| 大 JSON 反序列化               | 高频   |
+| 大 List 聚合                 | 高频   |
+| MyBatis 一次查大量数据           | 高频   |
+| Excel/CSV导入               | 高频   |
+| Netty ByteBuf             | 高频   |
+| protobuf 编解码              | 高频   |
+| 缓存批量构建                    | 高频   |
+| Stream.collect/groupingBy | 高频   |
+| Hibernate 一级缓存            | 高频   |
+
+---
+
+# 五、真正危险的是：
+
+# promotion failed 不是“普通 Full GC”
+
+它意味着：
+
+# Young GC 已经无法完成
+
+这时候 JVM 会：
+
+# 紧急 STW Full GC
+
+这是 CMS 最糟糕情况。
+
+---
+
+# 六、为什么 zk 60s 还会 session timeout
+
+这个点其实非常关键。
+
+因为：
+
+```text
+Full GC = 16s
+session timeout = 60s
+```
+
+按理：
+
+# 不应该超时
+
+所以：
+
+# 你可能不是单次GC导致
+
+而是：
+
+## 1. 连续 Full GC
+
+例如：
+
+```text
+16s + 14s + 18s
+```
+
+ZooKeeper heartbeat 连续失败。
+
+---
+
+## 2. Full GC 前已经严重卡顿
+
+CMS 在 concurrent mode failure 前：
+
+通常已经：
+
+* CPU打满
+* GC线程争抢
+* safepoint频繁
+* remark pause
+
+导致：
+
+# 实际“不可响应时间”远大于16秒
+
+---
+
+## 3. 应用线程池被拖死
+
+例如：
+
+* GC导致请求堆积
+* Netty backlog
+* curator event thread饿死
+
+最终：
+
+# 心跳线程没有调度机会
+
+---
+
+# 七、CMS 在 32G Heap 已经非常危险
+
+这是重点。
+
+CMS 的设计时代：
+
+# 并不是为超大堆准备的
+
+32G heap 会导致：
+
+| 问题                      | CMS表现 |
+| ----------------------- | ----- |
+| Fragmentation           | 严重    |
+| Promotion Failed        | 高频    |
+| Remark pause            | 长     |
+| Concurrent mode failure | 高风险   |
+| 大对象分配                   | 糟糕    |
+| CPU争抢                   | 明显    |
+
+---
+
+# 八、你现在最应该做的事情
+
+# 第一优先级：
+
+# 从 CMS 切换 G1GC
+
+这是最重要的。
+
+---
+
+# 九、为什么 G1 更适合你
+
+你的问题：
+
+# 本质是：
+
+## “大量对象分配 + 晋升失败”
+
+而 G1：
+
+## 1. region 化
+
+避免 CMS 碎片。
+
+---
+
+## 2. evacuation compaction
+
+G1 会整理内存。
+
+CMS 不会。
+
+---
+
+## 3. mixed gc
+
+Old 不会等到快爆才回收。
+
+---
+
+## 4. 更适合大 heap
+
+Oracle 官方：
+
+# Java8 后已经逐渐建议 G1 替代 CMS
+
+Java9 更是直接 deprecated CMS。
+
+---
+
+# 十、推荐 JVM 参数（Java8）
+
+建议先保守迁移：
+
+```bash
+-XX:+UseG1GC
+-XX:MaxGCPauseMillis=200
+-XX:InitiatingHeapOccupancyPercent=45
+-XX:G1ReservePercent=20
+-XX:+ParallelRefProcEnabled
+-XX:+UseStringDeduplication
+-XX:+UnlockExperimentalVMOptions
+```
+
+如果对象分配洪峰明显：
+
+再加：
+
+```bash
+-XX:G1NewSizePercent=30
+-XX:G1MaxNewSizePercent=60
+```
+
+Java8 需要：
+
+```bash
+-XX:+UnlockExperimentalVMOptions
+```
+
+否则部分参数不生效。
+
+---
+
+# 十一、CMS 如果暂时不能迁移
+
+那至少要：
+
+## 1. 提前启动 CMS
+
+现在很可能默认：
+
+```bash
+CMSInitiatingOccupancyFraction=92
+```
+
+太晚。
+
+建议：
+
+```bash
+-XX:CMSInitiatingOccupancyFraction=60
+-XX:+UseCMSInitiatingOccupancyOnly
+```
+
+---
+
+## 2. 开启 Full GC 压缩
+
+```bash
+-XX:+UseCMSCompactAtFullCollection
+```
+
+否则 Full GC 后仍可能碎片。
+
+---
+
+## 3. 每次 Full GC 后压缩
+
+```bash
+-XX:CMSFullGCsBeforeCompaction=0
+```
+
+---
+
+## 4. 增大 survivor
+
+避免对象过早晋升：
+
+```bash
+-XX:SurvivorRatio=6
+-XX:MaxTenuringThreshold=10
+```
+
+---
+
+# 十二、为什么对象会过早进入 Old
+
+很多系统：
+
+不是对象活太久。
+
+而是：
+
+# Young 放不下
+
+例如：
+
+```text
+Eden太小
+Survivor太小
+```
+
+于是：
+
+```text
+Minor GC
+→ 直接晋升Old
+```
+
+最终：
+
+# Old 被短命对象污染
+
+这是 CMS 最怕的场景。
+
+---
+
+# 十三、重点排查对象分配洪峰
+
+建议立刻看：
+
+```bash
+jstat -gcutil <pid> 1s
+```
+
+观察：
+
+* YGC频率
+* FGCT增长
+* Survivor使用率
+
+---
+
+再看：
+
+```bash
+jmap -histo:live <pid>
+```
+
+重点：
+
+| 类                   | 风险   |
+| ------------------- | ---- |
+| byte[]              | 超高   |
+| char[]              | 高频   |
+| HashMap$Node        | 高频   |
+| String              | 高频   |
+| LinkedHashMap$Entry | 缓存   |
+| ArrayList           | 聚合   |
+| JSONObject          | JSON |
+| ThreadLocalMap      | 泄漏   |
+
+---
+
+# 十四、你现在非常像这种场景
+
+我高度怀疑：
+
+# 某个批量接口/聚合查询/大JSON操作
+
+导致：
+
+```text
+瞬间创建海量对象
+↓
+Young放不下
+↓
+大量晋升Old
+↓
+CMS碎片化
+↓
+promotion failed
+↓
+Full GC
+```
+
+这和：
+
+```text
+真正内存泄漏
+```
+
+完全不同。
+
+---
+
+# 十五、我的建议优先级（按重要性排序）
+
+# P0
+
+## 切 G1GC
+
+这是根治方向。
+
+---
+
+# P1
+
+## 查对象分配洪峰来源
+
+尤其：
+
+* 批量查询
+* JSON
+* Excel
+* 本地缓存
+* Stream.collect
+
+---
+
+# P2
+
+## CMS参数调整
+
+仅作为过渡。
+
+---
+
+# P3
+
+## Heap 缩小 + 多实例
+
+很多系统：
+
+```text
+16G x 2
+```
+
+稳定性远好于：
+
+```text
+32G x 1
+```
+
+---
+
+# 十六、你现在其实有一个好消息
+
+因为：
+
+```text
+22G -> 3.3G
+```
+
+说明：
+
+# JVM 还“救得回来”
+
+真正危险的是：
+
+```text
+32G -> 29G
+```
+
+那才是泄漏型 Full GC 地狱。
+
+你现在属于：
+
+# GC策略与对象生命周期不匹配
+
+这是可以优化解决的。
