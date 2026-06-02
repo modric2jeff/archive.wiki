@@ -328,3 +328,13 @@ MySQL
 **ChatGPT → C4模型 → Mermaid → draw.io导入**
 
 这种方式后续维护成本最低，而且架构图可以纳入 Git 管理，与代码一起演进。
+
+
+参考资料
+https://icepanel.io/blog/2025-01-30-how-to-create-common-architecture-diagrams-with-the-c4-model
+https://github.com/Cocoon-AI/architecture-diagram-generator/tree/main
+https://github.com/coleam00/excalidraw-diagram-skill
+https://github.com/yizhiyanhua-ai/fireworks-tech-graph
+
+https://icepanel.io/blog/2025-01-30-how-to-create-common-architecture-diagrams-with-the-c4-model
+
