@@ -1,4 +1,4 @@
-`
+```
 DO $$
 DECLARE
     rows_deleted INT;
@@ -22,6 +22,9 @@ BEGIN
         PERFORM pg_sleep(0.1); 
     END LOOP;
 END $$;
-`
+
+
+```
+
 
 https://www.cnblogs.com/hxlasky/p/19049039
