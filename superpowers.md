@@ -1,0 +1,1 @@
+https://kage-ai.com/zh/writing/sdd/07-superpowers-guide.html
