@@ -1427,3 +1427,4 @@ skill test run ./my-skill/
 13. [Crucible — 盲 A/B 测试框架（基于 Anthropic 官方方法）](https://github.com/raddue/crucible/blob/main/docs/evals.md)
 14. [IBM Research: Evaluating LLM-based Agents — Foundations and Best Practices](https://research.ibm.com/publications/evaluating-llm-based-agents-foundations-best-practices-and-open-challenges)
 
+https://obra-superpowers.mintlify.app/development/testing-skills
